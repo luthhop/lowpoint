@@ -14,7 +14,7 @@
   - GET /api/painel (lowpoint/painel.py, api/painel.py, vercel.json): 20 da allowlist, READ ONLY, cache 1h CDN, memo 5 min
   - /ao-vivo/: Ink/Muted, sem veredito, "referência fecha em 17/11" até a B0 fechar; landing com subtítulo, bloco-chamada e reforço
   - Local: scripts/painel_local.py + npm run dev. Deploy: VITE_PAINEL_URL=https://lowpoint-theta.vercel.app/api/painel no lowpoint-web
+- Redesign da landing (28/11): branch redesign/landing-etiqueta, só PREVIEW (produção = tag landing-v1 / 952517b). Etiqueta como protagonista, anatomia sticky, vereditos com carimbo, vitrine fixa de 5. Prints em memoria/design/prints/landing-v2 (fora do git). DESIGN.md na raiz
 ## Próximo
-- Lucas cria PAINEL_ENABLED=true (lowpoint) e VITE_PAINEL_URL (lowpoint-web) e faz o redeploy: lowpoint primeiro, depois lowpoint-web (fora de :40–:50)
-- Passar /ao-vivo pelo Paper; divergências em memoria/design/landing-divergencias-v11.md
-- Reativar LG 32" (watch 1)? Animações; dashboard pós-BF
+- Lucas aprova o preview do redesign → merge no main (produção)
+- /ao-vivo pelo Paper (divergências: memoria/design/landing-divergencias-v11.md); reativar LG 32" (watch 1)?; dashboard pós-BF

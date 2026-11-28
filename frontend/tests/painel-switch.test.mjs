@@ -109,12 +109,14 @@ test('[TESTE] /ao-vivo mostra OFF_MESSAGE no estado "fora"', () => {
   assert.match(page, /loadPainel\(fetch, PAINEL_URL\)/);
 });
 
-test('[TESTE] landing: bloco-chamada escondido até painelOnline confirmar', () => {
+test('[TESTE] landing: vitrine escondida até o painel responder 200', () => {
   const app = read('src/App.tsx');
-  assert.match(app, /painelOnline\(fetch, PAINEL_URL\)/);
-  // começa escondido (false) e só renderiza quando online
-  assert.match(app, /useState\(false\)/);
-  assert.match(app, /if \(!online\) return null;/);
+  // 28/11: a landing passou a mostrar 5 etiquetas reais; lê o JSON com o mesmo
+  // loadPainel da /ao-vivo (404 = fora, erro = tenta 1x) e só monta com status ok.
+  assert.match(app, /loadPainel\(fetch, PAINEL_URL\)/);
+  assert.match(app, /useState<Painel \| null>\(null\)/);
+  assert.match(app, /res\.status === 'ok'/);
+  assert.match(app, /if \(!painel\) return null;/);
 });
 
 test('[TESTE] landing e /ao-vivo usam a mesma URL do painel', () => {
